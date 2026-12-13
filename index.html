@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>モクヒョウカイダン｜大きな目標を「月ごとの段」に分け、毎日やることにチェックしていくと、階段を一段ずつのぼっていくのが見える。「うまくいかなそうなこと」と「そのときどうするか（もし〜なら〜する）」も先に決めておく、続けるための目標シート</title>
+<meta name="description" content="目標をつくる：ゴール（例：英検3級に合格）と期限、うまくいったらどんな気持ち？、じゃまになりそうなこと、そのときの作戦（もし〜なら〜する）。段（ステップ）：期限までの月ごとに「この月までにここまで」を決める（自動で月を割りふり、書きかえOK）。毎日やること：1つの目標に3つまで（例：単語10個、リスニング5分）。今日：全部の目標の「今日やること」を1画面でチェック、続いた日数🔥。階段：段ごとに達成した日の割合で色がつき、キャラクターが今いる段に立つ。月末のふりかえり（できた・できなかった理由・次の月に変えること）と、段を「達成」にする。印刷：目標シート（A4・階段の図とチェック表つき）。">
+<meta name="theme-color" content="#16a34a">
+<meta property="og:title" content="モクヒョウカイダン｜大きな目標を「月ごとの段」に分け、毎日やることにチェックしていくと、階段を一段ずつのぼっていくのが見える。「うまくいかなそうなこと」と「そのときどうするか（もし〜なら〜する）」も先に決めておく、続けるための目標シート">
+<meta property="og:type" content="website">
+<meta property="og:description" content="目標をつくる：ゴール（例：英検3級に合格）と期限、うまくいったらどんな気持ち？、じゃまになりそうなこと、そのときの作戦（もし〜なら〜する）。段（ステップ）：期限までの月ごとに「この月までにここまで」を決める（自動で月を割りふり、書きかえOK）。毎日やること：1つの目標に3つまで（例：単語10個、リスニング5分）。今日：全部の目標の「今日やること」を1画面でチェック、続いた日数🔥。階段：段ごとに達成した日の割合で色がつき、キャラクターが今いる段に立つ。月末のふりかえり（できた・できなかった理由・次の月に変えること）と、段を「達成」にする。印刷：目標シート（A4・階段の図とチェック表つき）。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="モクヒョウカイダン">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#16a34a}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+@media(max-width:820px){.two{grid-template-columns:1fr!important}}
+.gl{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;margin-bottom:8px}
+.tk{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #dcfce7;cursor:pointer;font-size:17px}
+.tk .bx{width:30px;height:30px;border:3px solid #86efac;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;flex:none}
+.tk.ok .bx{background:#16a34a;border-color:#16a34a}.tk.ok span{color:#94a3b8}
+.st{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px;background:#fff}
+.st.cur{border:2px solid var(--a);background:#f0fdf4}.st.done{background:#f8fafc}
+.mini{display:grid;grid-template-columns:repeat(31,1fr);gap:2px;margin-top:4px}.mini i{aspect-ratio:1;border-radius:2px;background:#f1f5f9}.mini i.y{background:#16a34a}.mini i.p{background:#bbf7d0}.mini i.t{outline:2px solid #0f172a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">🪜</div><div>モクヒョウカイダン<small>目標→月の段→毎日のチェック</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug=decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+
+/* ===== このアプリ ===== */
+const KEY='mokuhyou-kaidan.v1';
+function defaults(){return {v:1,tab:'today',goals:[],cur:null}}
+let S=defaults();try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const today=()=>ymd(new Date());const addD=(d,k)=>{const x=parseD(d);x.setDate(x.getDate()+k);return ymd(x)};
+const Gl=()=>S.goals.find(g=>g.id===S.cur);
+const ym=d=>d.slice(0,7);
+function months(a,b){const r=[];let y=+a.slice(0,4),m=+a.slice(5,7);const ey=+b.slice(0,4),em=+b.slice(5,7);while(y<ey||(y===ey&&m<=em)){r.push(`${y}-${pad2(m)}`);m++;if(m>12){m=1;y++}if(r.length>36)break}return r}
+function dayRate(g,d){const n=g.habits.length;if(!n)return 0;const c=g.chk[d]||[];return g.habits.filter(h=>c.includes(h.id)).length/n}
+function stepRate(g,s){const ds=[];let d=s.m+'-01';const end=s.m+'-'+pad2(new Date(+s.m.slice(0,4),+s.m.slice(5,7),0).getDate());const lim=[today(),g.due].sort()[0];const st=[g.start,d].sort()[1];for(let x=st;x<=end&&x<=lim;x=addD(x,1))ds.push(x);if(!ds.length)return null;return ds.reduce((a,x)=>a+dayRate(g,x),0)/ds.length}
+function streak(g){let n=0,d=today();if(dayRate(g,d)<1)d=addD(d,-1);while(dayRate(g,d)>=1&&n<999){n++;d=addD(d,-1)}return n}
+function curStep(g){const m=ym(today());return g.steps.findIndex(s=>s.m===m)}
+function stairSVG(g,W=560,H=220){const n=g.steps.length;if(!n)return '';const sw=(W-40)/n,sh=(H-60)/n;const ci=curStep(g);let s='';g.steps.forEach((st,i)=>{const x=20+i*sw,y=H-20-(i+1)*sh;const r=stepRate(g,st);const col=st.done?'#16a34a':r==null?'#e2e8f0':`rgba(22,163,74,${.15+.75*r})`;s+=`<rect x="${x}" y="${y}" width="${sw}" height="${(i+1)*sh}" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${x+sw/2}" y="${H-6}" font-size="11" text-anchor="middle" fill="#334155">${+st.m.slice(5)}月</text>${st.done?`<text x="${x+sw/2}" y="${y+16}" font-size="13" text-anchor="middle" fill="#fff">✓</text>`:r!=null?`<text x="${x+sw/2}" y="${y+16}" font-size="10" text-anchor="middle" fill="${r>.5?'#fff':'#14532d'}">${Math.round(r*100)}%</text>`:''}`});
+ const pi=ci>=0?ci:(today()>g.due?n-1:-1);if(pi>=0){const x=20+pi*sw+sw/2,y=H-20-(pi+1)*sh;s+=`<text x="${x}" y="${y-4}" font-size="26" text-anchor="middle">🧗</text>`}s+=`<text x="${W-20}" y="${H-20-n*sh-8}" font-size="22" text-anchor="end">🏁</text>`;return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px">${s}</svg>`}
+function vToday(){const td=today();const act=S.goals.filter(g=>!g.fin&&g.start<=td&&td<=g.due);
+ $('#main').innerHTML=`<div class="card"><h2 style="margin:0 0 6px">${jpD(td)} 今日やること</h2>${act.length?act.map(g=>{const c=g.chk[td]||[];const sk=streak(g);const ci=curStep(g);return `<div class="gl"><div class="row"><b style="font-size:16px">🎯 ${esc(g.title)}</b><span class="small muted">あと${Math.max(0,Math.round((parseD(g.due)-parseD(td))/864e5))}日</span><span class="sep"></span>${sk?`<b>🔥${sk}日</b>`:''}</div>${ci>=0&&g.steps[ci].t?`<div class="small" style="color:#15803d">今月の段：${esc(g.steps[ci].t)}</div>`:''}${g.habits.map(h=>`<div class="tk ${c.includes(h.id)?'ok':''}" data-ck="${g.id}|${h.id}"><div class="bx">${c.includes(h.id)?'✓':''}</div><span>${esc(h.t)}</span></div>`).join('')||'<p class="small muted">毎日やることがありません（目標を開いて追加）</p>'}${g.ifthen?`<div class="small" style="margin-top:6px;background:#fefce8;padding:4px 8px;border-radius:8px">💡 作戦：${esc(g.ifthen)}</div>`:''}</div>`}).join(''):`<p class="muted">進行中の目標がありません。</p><button class="btn main" data-tab="goals">目標をつくる</button> ${S.goals.length?'':'<button class="btn ghost" data-act="demo">例を入れる</button>'}`}</div>`}
+function vGoals(){$('#main').innerHTML=`<div class="card"><div class="row"><input class="inp" id="ng" placeholder="目標（例：英検3級に合格する）" style="flex:1"><input class="inp" type="date" id="nd" value="${addD(today(),120)}" style="width:auto"><button class="btn main" data-act="add">＋ つくる</button></div></div>${S.goals.map(g=>{const done=g.steps.filter(s=>s.done).length;return `<div class="gl" data-open="${g.id}" style="cursor:pointer"><div class="row"><b style="font-size:16px">${g.fin?'🏆':'🎯'} ${esc(g.title)}</b><span class="small muted">〜${jpD(g.due)}</span><span class="sep"></span><span class="small">段 ${done}/${g.steps.length}・🔥${streak(g)}</span></div>${stairSVG(g,560,120)}</div>`}).join('')}`}
+function vGoal(){const g=Gl();if(!g){S.tab='goals';return vGoals()}const ci=curStep(g);
+ $('#main').innerHTML=`<div class="card"><div class="row"><button class="btn sm ghost" data-tab="goals">◀</button><input class="inp" data-g="title" value="${esc(g.title)}" style="flex:1;font-weight:800;font-size:18px"><input class="inp" type="date" data-g="start" value="${g.start}" style="width:auto"><span>〜</span><input class="inp" type="date" data-g="due" value="${g.due}" style="width:auto"></div>${stairSVG(g)}</div>
+ <div class="two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px"><div><div class="card"><h3 style="margin-top:0">毎日やること（3つまで）</h3>${g.habits.map((h,i)=>`<div class="row" style="margin:3px 0"><input class="inp" data-h="${i}" value="${esc(h.t)}" style="flex:1"><button class="btn sm ghost" data-hdel="${i}">✕</button></div>`).join('')}${g.habits.length<3?`<div class="row"><input class="inp" id="nh" placeholder="例：英単語を10個おぼえる" style="flex:1"><button class="btn sm" data-act="addH">追加</button></div>`:''}<p class="small muted">「何を・どれだけ」がわかる、小さめのことにすると続きます。</p></div>
+ <div class="card"><h3 style="margin-top:0">続けるための作戦</h3><div class="fld"><b class="small">うまくいったら、どんな気持ち？</b><textarea class="inp w100" data-g="outcome" rows="2">${esc(g.outcome||'')}</textarea></div><div class="fld"><b class="small">じゃまになりそうなこと</b><textarea class="inp w100" data-g="obstacle" rows="2" placeholder="例：部活でつかれて寝てしまう">${esc(g.obstacle||'')}</textarea></div><div class="fld"><b class="small">作戦「もし〜なら、〜する」</b><textarea class="inp w100" data-g="ifthen" rows="2" placeholder="例：もし部活でつかれていたら、お風呂の前に5分だけやる">${esc(g.ifthen||'')}</textarea></div>${g.obstacle&&!/もし|なら|たら/.test(g.ifthen||'')?'<p class="small" style="color:#b45309">💡 「もし〜なら〜する」の形にすると、そのときに思い出しやすくなります</p>':''}</div></div>
+ <div class="card"><h3 style="margin-top:0">段（月ごと）</h3>${g.steps.map((s,i)=>{const r=stepRate(g,s);const ndays=new Date(+s.m.slice(0,4),+s.m.slice(5,7),0).getDate();return `<div class="st ${i===ci?'cur':''} ${s.done?'done':''}"><div class="row"><b>${+s.m.slice(0,4)}年${+s.m.slice(5)}月</b>${i===ci?'<span class="badge">いまここ</span>':''}<span class="sep"></span>${r!=null?`<span class="small">${Math.round(r*100)}%</span>`:''}<label class="ck small"><input type="checkbox" data-sdone="${i}" ${s.done?'checked':''}> 達成</label></div><input class="inp w100" data-s="${i}|t" value="${esc(s.t||'')}" placeholder="この月までにここまで"><div class="mini">${Array.from({length:ndays},(_,k)=>{const d=s.m+'-'+pad2(k+1);const rr=dayRate(g,d);return `<i class="${rr>=1?'y':rr>0?'p':''} ${d===today()?'t':''}" title="${d}"></i>`}).join('')}</div>${s.m<ym(today())||s.done?`<textarea class="inp w100" data-s="${i}|r" rows="2" placeholder="ふりかえり：できた・できなかった理由／次の月に変えること" style="margin-top:4px">${esc(s.r||'')}</textarea>`:''}</div>`}).join('')}<div class="row" style="margin-top:6px"><button class="btn" data-act="printG">目標シートを印刷</button><span class="sep"></span><label class="ck"><input type="checkbox" id="fin" ${g.fin?'checked':''}> 目標達成！</label><button class="btn ghost sm" data-act="del">削除</button></div></div></div>`}
+function syncSteps(g){const ms=months(g.start,g.due);const old=Object.fromEntries(g.steps.map(s=>[s.m,s]));g.steps=ms.map(m=>old[m]||{m,t:'',done:false,r:''})}
+function render(){$('#tabs').innerHTML=[['today','今日'],['goals','目標と階段']].map(([k,n])=>`<button class="${S.tab===k||(k==='goals'&&S.tab==='goal')?'on':''}" data-tab="${k}">${n}</button>`).join('');({today:vToday,goals:vGoals,goal:vGoal})[S.tab]()}
+const ACT={add(){const t=$('#ng').value.trim();const d=$('#nd').value;if(!t||!d){toast('目標と期限を入れてください');return}if(d<=today()){toast('期限は明日以降に');return}const g={id:uid(),title:t,start:today(),due:d,habits:[],steps:[],chk:{},fin:false};syncSteps(g);S.goals.push(g);S.cur=g.id;S.tab='goal';save();render()},
+ addH(){const v=$('#nh').value.trim();if(!v)return;Gl().habits.push({id:uid(),t:v});save();render()},
+ async del(){if(!await confirmBox('この目標を消しますか？','消す','danger'))return;S.goals=S.goals.filter(x=>x!==Gl());S.tab='goals';save();render()},
+ printG(){const g=Gl();printHTML(`<div style="font-family:'Hiragino Sans',sans-serif"><h1 style="border-bottom:3px solid #16a34a;margin:0 0 3mm">🎯 ${esc(g.title)}</h1><div>${jpD(g.start)} 〜 ${jpD(g.due)}</div>${stairSVG(g,680,220)}<table border="1" cellpadding="4" style="border-collapse:collapse;width:100%;font-size:10pt;margin-top:3mm"><tr><th style="width:22mm">月</th><th>この月までに</th><th style="width:16mm">達成</th></tr>${g.steps.map(s=>`<tr><td>${+s.m.slice(5)}月</td><td>${esc(s.t||'')}</td><td style="text-align:center">${s.done?'✓':''}</td></tr>`).join('')}</table><h3>毎日やること</h3><ol>${g.habits.map(h=>`<li>${esc(h.t)}</li>`).join('')}</ol><h3>作戦</h3><div>じゃまになりそうなこと：${esc(g.obstacle||'')}</div><div>もし〜なら〜する：${esc(g.ifthen||'')}</div><div>うまくいったら：${esc(g.outcome||'')}</div></div>`,'A4 portrait','12mm')},
+ demo(){const td=today();const st=addD(td,-75);const due=addD(td,100);const g={id:uid(),title:'英検3級に合格する',start:st,due,habits:[{id:'h1',t:'英単語を10個おぼえる'},{id:'h2',t:'リスニングを5分'},{id:'h3',t:'過去問を1ページ'}],steps:[],chk:{},fin:false,outcome:'自信がついて、英語の授業がもっと楽しくなる',obstacle:'部活でつかれて寝てしまう',ifthen:'もし部活でつかれていたら、お風呂の前に単語だけ5分やる'};syncSteps(g);const T=['単語帳の1〜3章','単語帳 全部1周・リスニング毎日','過去問を2回分','面接の練習','過去問 全部・総まとめ'];g.steps.forEach((s,i)=>{s.t=T[i]||'仕上げ';if(s.m<ym(td)){s.done=i!==1;s.r=i===1?'テスト期間で止まった。次の月はテスト前でも単語だけはやる':''}});for(let d=st;d<=td;d=addD(d,1)){const k=(parseD(d).getDate()*7)%10;const c=[];if(k<8)c.push('h1');if(k<6)c.push('h2');if(k<4||d>addD(td,-6))c.push('h3');if(d>addD(td,-6)){c.length=0;c.push('h1','h2','h3')}if(d===td)c.length=1;g.chk[d]=c}
+  const g2={id:uid(),title:'50m走で8秒を切る',start:addD(td,-20),due:addD(td,40),habits:[{id:'r1',t:'ダッシュ5本'},{id:'r2',t:'ストレッチ'}],steps:[],chk:{},fin:false};syncSteps(g2);g2.steps.forEach((s,i)=>s.t=['フォームを動画で確認','8.3秒','8.0秒を切る'][i]||'');for(let d=g2.start;d<td;d=addD(d,1))g2.chk[d]=parseD(d).getDay()%6?['r1','r2']:['r2'];S.goals=[g,g2];save();render()}};
+document.addEventListener('click',e=>{const t=e.target;let el;if(el=t.closest('[data-tab]')){S.tab=el.dataset.tab;save();render();return}if(el=t.closest('[data-open]')){S.cur=el.dataset.open;S.tab='goal';save();render();return}
+ if(el=t.closest('[data-ck]')){const [gid,hid]=el.dataset.ck.split('|');const g=S.goals.find(x=>x.id===gid);const td=today();const c=g.chk[td]=g.chk[td]||[];g.chk[td]=c.includes(hid)?c.filter(x=>x!==hid):[...c,hid];save();if(dayRate(g,td)>=1&&!c.includes(hid))toast(`🎉 今日の分クリア！ 🔥${streak(g)}日`);render();return}
+ if(el=t.closest('[data-hdel]')){Gl().habits.splice(+el.dataset.hdel,1);save();render();return}if(el=t.closest('[data-act]'))ACT[el.dataset.act]?.()});
+document.addEventListener('change',e=>{const t=e.target;const g=Gl();if(t.dataset.g&&g){g[t.dataset.g]=t.value;if(['start','due'].includes(t.dataset.g)){if(g.due<g.start){toast('期限が開始より前です');return}syncSteps(g)}save();if(['start','due','title','ifthen','obstacle'].includes(t.dataset.g))render()}if(t.dataset.h&&g){g.habits[+t.dataset.h].t=t.value;save()}if(t.dataset.s&&g){const [i,k]=t.dataset.s.split('|');g.steps[+i][k]=t.value;save()}if(t.dataset.sdone&&g){g.steps[+t.dataset.sdone].done=t.checked;save();render()}if(t.id==='fin'&&g){g.fin=t.checked;save();if(t.checked)toast('🏆 おめでとう！');render()}});
+if(S.tab==='goal'&&!Gl())S.tab='goals';render();registerSW();
+</script>
+<script>/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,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';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('span');b.className='zm-badge';b.title='ぞえもんの先生アプリ';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span>';f.appendChild(d)}})();/*/ZM*/</script>
+</body>
+</html>
