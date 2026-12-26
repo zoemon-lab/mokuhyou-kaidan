@@ -1,0 +1,27 @@
+{
+  "name": "モクヒョウカイダン｜目標→月の段→毎日のチェック",
+  "short_name": "モクヒョウカイダン",
+  "description": "目標をつくる：ゴール（例：英検3級に合格）と期限、うまくいったらどんな気持ち？、じゃまになりそうなこと、そのときの作戦（もし〜なら〜する）。段（ステップ）：期限までの月ごとに「この月までにここまで」を決める（自動で月を割りふり、書きかえOK",
+  "id": "/mokuhyou-kaidan/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#16a34a",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
